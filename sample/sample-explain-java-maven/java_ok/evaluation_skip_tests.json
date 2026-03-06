@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "timestamp": "2026-03-05T08:51:09.959123+00:00",
+    "pipeline_version": "0.1.0",
+    "total_targets": 1,
+    "total_duration_seconds": 1.71
+  },
+  "results": [
+    {
+      "target": "/mnt/c/Users/leehua/Desktop/workplace/Code-Evaluation/tmp/java_ok",
+      "language": "java",
+      "duration_seconds": 1.35,
+      "scores": {
+        "correctness": {
+          "value": 1.0,
+          "weight": 0.4,
+          "detail": "2/2 tests passed"
+        },
+        "quality": {
+          "value": 0.96,
+          "weight": 0.25,
+          "detail": "2 lint issues in diff"
+        },
+        "security": {
+          "value": 1.0,
+          "weight": 0.2,
+          "detail": "No security issues"
+        },
+        "maintainability": {
+          "value": 1.0,
+          "weight": 0.15,
+          "detail": "Average complexity: 1.0"
+        },
+        "overall": 0.99
+      },
+      "metrics": {
+        "tests_total": 2,
+        "tests_passed": 2,
+        "tests_failed": 0,
+        "tests_error": 0,
+        "lint_issues": 2,
+        "lint_issues_in_diff": 2,
+        "security_issues": 0,
+        "avg_complexity": 1.0,
+        "files_evaluated": 1
+      },
+      "issues": [
+        {
+          "id": "ISSUE-001",
+          "type": "lint",
+          "severity": "low",
+          "source": "java-lint",
+          "file": "src/main/java/com/example/App.java",
+          "line": 3,
+          "end_line": null,
+          "column": null,
+          "rule": "MISSING_JAVADOC",
+          "message": "Public declaration missing Javadoc block",
+          "in_diff": true,
+          "evidence": null
+        },
+        {
+          "id": "ISSUE-002",
+          "type": "lint",
+          "severity": "low",
+          "source": "java-lint",
+          "file": "src/main/java/com/example/App.java",
+          "line": 4,
+          "end_line": null,
+          "column": null,
+          "rule": "MISSING_JAVADOC",
+          "message": "Public declaration missing Javadoc block",
+          "in_diff": true,
+          "evidence": null
+        }
+      ],
+      "error": null,
+      "truncated_issues_count": 0
+    }
+  ],
+  "summary": {
+    "avg_overall_score": 0.99,
+    "total_issues": 2,
+    "critical_issues": 0,
+    "targets_passed": 1,
+    "targets_failed": 0
+  }
+}

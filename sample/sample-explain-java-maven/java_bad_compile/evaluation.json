@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "timestamp": "2026-03-05T08:52:45.452202+00:00",
+    "pipeline_version": "0.1.0",
+    "total_targets": 1,
+    "total_duration_seconds": 0.85
+  },
+  "results": [
+    {
+      "target": "/mnt/c/Users/leehua/Desktop/workplace/Code-Evaluation/tmp/java_bad_compile",
+      "language": "java",
+      "duration_seconds": 0.63,
+      "scores": {
+        "correctness": {
+          "value": 0.0,
+          "weight": 0.4,
+          "detail": "Compilation failed"
+        },
+        "quality": {
+          "value": 0.98,
+          "weight": 0.25,
+          "detail": "1 lint issues in diff"
+        },
+        "security": {
+          "value": 1.0,
+          "weight": 0.2,
+          "detail": "No security issues"
+        },
+        "maintainability": {
+          "value": 1.0,
+          "weight": 0.15,
+          "detail": "Average complexity: 0.0"
+        },
+        "overall": 0.59
+      },
+      "metrics": {
+        "tests_total": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "tests_error": 0,
+        "lint_issues": 1,
+        "lint_issues_in_diff": 1,
+        "security_issues": 0,
+        "avg_complexity": 0.0,
+        "files_evaluated": 1
+      },
+      "issues": [
+        {
+          "id": "ISSUE-001",
+          "type": "test_failure",
+          "severity": "critical",
+          "source": "maven-test",
+          "file": "pom.xml",
+          "line": null,
+          "end_line": null,
+          "column": null,
+          "rule": "COMPILATION_FAILED",
+          "message": "Maven build failed to compile or run",
+          "in_diff": true,
+          "evidence": "[ERROR] COMPILATION ERROR : ';' expected\n"
+        },
+        {
+          "id": "ISSUE-002",
+          "type": "lint",
+          "severity": "low",
+          "source": "java-lint",
+          "file": "src/main/java/com/example/Broken.java",
+          "line": 3,
+          "end_line": null,
+          "column": null,
+          "rule": "MISSING_JAVADOC",
+          "message": "Public declaration missing Javadoc block",
+          "in_diff": true,
+          "evidence": null
+        }
+      ],
+      "error": null,
+      "truncated_issues_count": 0
+    }
+  ],
+  "summary": {
+    "avg_overall_score": 0.59,
+    "total_issues": 2,
+    "critical_issues": 1,
+    "targets_passed": 0,
+    "targets_failed": 1
+  }
+}

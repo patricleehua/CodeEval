@@ -1,0 +1,10 @@
+[project]
+name = "fortestsdemo"
+version = "0.1.0"
+description = "A demo project with intentional issues to test code-eval pipeline"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

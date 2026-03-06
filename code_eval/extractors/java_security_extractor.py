@@ -1,0 +1,63 @@
+"""Extractor for Java security scanner findings."""
+
+from __future__ import annotations
+
+import hashlib
+
+from code_eval.core.models import RawResult
+from code_eval.scanners.base import Extractor
+from code_eval.schemas.issue import Issue, IssueType, Severity
+
+
+class JavaSecurityExtractor(Extractor):
+    """Converts JSON findings from JavaSecurityScanner into unified Issues."""
+
+    def extract(
+        self,
+        raw_result: RawResult,
+        changed_lines: dict[str, set[int]] | None = None,
+    ) -> list[Issue]:
+        issues: list[Issue] = []
+
+        if not raw_result.data or "findings" not in raw_result.data:
+            return issues
+
+        for finding in raw_result.data["findings"]:
+            rule = finding.get("rule", "UNKNOWN_SECURITY")
+            file_path = finding.get("file", "")
+            line = finding.get("line", 0)
+            message = finding.get("message", "Security finding")
+            
+            raw_severity = finding.get("severity", "MEDIUM").upper()
+            try:
+                severity = Severity[raw_severity]
+            except KeyError:
+                severity = Severity.MEDIUM
+
+            in_diff = True
+            if changed_lines and file_path in changed_lines:
+                in_diff = line in changed_lines[file_path]
+            elif changed_lines:
+                in_diff = False
+
+            issue_id = self._hash_id(rule, file_path, str(line), message)
+
+            issues.append(
+                Issue(
+                    id=issue_id,
+                    type=IssueType.SECURITY,
+                    severity=severity,
+                    source="java-security",
+                    file=file_path,
+                    line=line if line > 0 else None,
+                    rule=rule,
+                    message=message,
+                    in_diff=in_diff,
+                )
+            )
+
+        return issues
+
+    def _hash_id(self, *parts: str) -> str:
+        s = "|".join(parts)
+        return "JVS-" + hashlib.md5(s.encode()).hexdigest()[:8]

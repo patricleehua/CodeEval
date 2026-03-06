@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: simple-explain-springboot
+server:
+  port: 8001
