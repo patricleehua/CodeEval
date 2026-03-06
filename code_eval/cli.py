@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 import time
 from pathlib import Path
@@ -15,7 +16,12 @@ from code_eval.reporting.summary import write_summary
 from code_eval.resolvers.target_resolver import resolve_targets
 
 
-@click.command("eval")
+@click.group()
+def main() -> None:
+    """code-eval: Automated evaluation pipeline for AI-generated code."""
+
+
+@main.command()
 @click.option(
     "--targets",
     multiple=True,
@@ -48,7 +54,7 @@ from code_eval.resolvers.target_resolver import resolve_targets
     default=None,
     help="Path to .env configuration file.",
 )
-def main(
+def eval(
     targets: tuple[str, ...],
     git_diff: bool,
     base: str | None,
@@ -98,6 +104,55 @@ def main(
 
     # Exit with non-zero if any target failed
     if report.summary.targets_failed > 0:
+        sys.exit(1)
+
+
+@main.command()
+@click.option(
+    "-c",
+    "code",
+    default=None,
+    help="Inline code string to evaluate.",
+)
+@click.option(
+    "--file",
+    "file_path",
+    default=None,
+    help="Path to a code file to evaluate as a snippet.",
+)
+@click.option(
+    "--lang",
+    default=None,
+    help="Language of the snippet (e.g. python, java).",
+)
+@click.option(
+    "--output",
+    default=None,
+    help="Output file path for snippet result JSON. Defaults to stdout.",
+)
+def snippet(
+    code: str | None,
+    file_path: str | None,
+    lang: str | None,
+    output: str | None,
+) -> None:
+    """Evaluate a code snippet and produce a compact analysis report."""
+    from code_eval.snippet.runner import SnippetRunner
+
+    runner = SnippetRunner()
+    result = runner.run(code=code, file=file_path, lang=lang)
+
+    # Serialize result
+    result_json = result.model_dump_json(indent=2)
+
+    if output:
+        Path(output).write_text(result_json, encoding="utf-8")
+        print(f"Snippet result written to {output}", file=sys.stderr)
+    else:
+        print(result_json)
+
+    # Exit with 1 if critical or high severity issues found
+    if result.severity_summary.critical > 0 or result.severity_summary.high > 0:
         sys.exit(1)
 
 

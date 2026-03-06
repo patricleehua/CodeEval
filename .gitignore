@@ -12,6 +12,9 @@ wheels/
 .env
 venv/
 
+# PyPI token (NEVER commit)
+.pypi-token
+
 .uv*
 
 .agent
